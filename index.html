@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Qirollik O'ram Maktubi</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #0a1128 0%, #02040a 100%);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    /* --- BIRINCHI EKRAN: KIRISH --- */
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #0f1c3f 0%, #050a18 100%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 1s ease, transform 1s ease;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .intro-title {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      color: #dfba6b;
+      letter-spacing: 4px;
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px rgba(223, 186, 107, 0.3);
+      animation: pulseGlow 2.5s infinite alternate;
+    }
+
+    /* Oltin Tugma */
+    .action-btn {
+      padding: 16px 40px;
+      background: transparent;
+      border: 1px solid #dfba6b;
+      color: #dfba6b;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.5s ease;
+    }
+
+    .action-btn:hover {
+      background: #dfba6b;
+      color: #050a18;
+      box-shadow: 0 0 25px rgba(223, 186, 107, 0.5);
+    }
+
+    /* --- IKKINCHI EKRAN: O'RAM MAKTUB (SCROLL) --- */
+    .scroll-outer-container {
+      position: relative;
+      width: 95%;
+      max-width: 550px;
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+      margin: 20px 0;
+    }
+
+    /* Maktubning o'rilgan qismlari (Oltin valiklar) */
+    .scroll-roller {
+      height: 25px;
+      background: linear-gradient(90deg, #8a6f27 0%, #dfba6b 50%, #8a6f27 100%);
+      border-radius: 12.5px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+      position: absolute;
+      width: 100%;
+      z-index: 5;
+    }
+    
+    .scroll-roller::before, .scroll-roller::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      width: 14px;
+      height: 37px;
+      background: radial-gradient(circle, #f9d98e 0%, #8a6f27 100%);
+      border-radius: 50%;
+    }
+    .scroll-roller::before { left: -10px; }
+    .scroll-roller::after { right: -10px; }
+
+    .roller-top { top: 0; }
+    .roller-bottom { bottom: 0; }
+
+    /* Maktubning tanasi */
+    .scroll-body-container {
+      position: relative;
+      background: linear-gradient(135deg, #111e3d 0%, #0b152c 100%);
+      border-left: 3px solid #dfba6b;
+      border-right: 3px solid #dfba6b;
+      margin: 0 auto;
+      width: calc(100% - 10px);
+      height: 0; 
+      overflow: hidden; 
+      transition: height 2s cubic-bezier(0.16, 1, 0.3, 1); 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* Maktub ichidagi matn konteyneri */
+    .scroll-content {
+      padding: 50px 30px;
+      opacity: 0;
+      transition: opacity 0.8s ease 1.2s;
+    }
+
+    .scroll-body-container::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(223, 186, 107, 0.25);
+      pointer-events: none;
+    }
+
+    /* Markaziy Gerb */
+    .emblem-border {
+      width: 65px;
+      height: 65px;
+      border: 2px double #dfba6b;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .emblem {
+      font-family: 'Great Vibes', cursive;
+      font-size: 50px;
+      color: #dfba6b;
+      line-height: 1;
+    }
+
+    .scroll-content h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: #dfba6b;
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .main-text {
+      font-size: 15px;
+      line-height: 2;
+      text-align: center;
+      color: #f0e6d2;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .highlight {
+      font-family: 'Cinzel', serif;
+      color: #dfba6b;
+      font-weight: 600;
+    }
+
+    /* Manzil Qismi */
+    .address-section {
+      border-top: 1px dashed rgba(223, 186, 107, 0.3);
+      padding-top: 15px;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .address-title {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      color: #dfba6b;
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+    }
+
+    .address-text {
+      font-size: 14px;
+      color: #e0d7c3;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .landmark-text {
+      font-size: 13px;
+      color: #dfba6b;
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .footer-note {
+      margin-top: 25px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 30px;
+      color: #dfba6b;
+      text-align: center;
+    }
+
+    /* Muallif imzosi */
+    .author-note {
+      text-align: center; 
+      margin-top: 35px; 
+      border-top: 1px solid rgba(223, 186, 107, 0.15); 
+      padding-top: 10px; 
+      font-size: 11px; 
+      color: rgba(240, 230, 210, 0.6); 
+      font-style: italic; 
+      letter-spacing: 1px;
+    }
+
+    /* --- ANIMATSIYALAR VA HOLATLAR --- */
+    @keyframes pulseGlow {
+      from { text-shadow: 0 0 5px rgba(223, 186, 107, 0.2); }
+      to { text-shadow: 0 0 18px rgba(223, 186, 107, 0.6); }
+    }
+
+    .hidden {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    /* Barcha yozuvlar sig'ishi uchun balandlik avtomatik ochiladi */
+    .expanded .scroll-body-container {
+      height: 660px; 
+    }
+
+    .expanded .scroll-content {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-title">Sizga  maxfiy maktub bor</div>
+    <button class="action-btn" onclick="openInvitation()">Maktubni ochish</button>
+  </div>
+
+  <div class="scroll-outer-container" id="scrollContainer">
+    <div class="scroll-roller roller-top"></div>
+    
+    <div class="scroll-body-container">
+      <div class="scroll-content">
+        <div class="emblem-border">
+          <div class="emblem">M</div>
+        </div>
+        
+        <h2>RASMIY TAKLIFNOMA</h2>
+        
+        <p class="main-text">
+          Sizni <span class="highlight">Muhammad Yusuf ijod maktabi</span>da<br>
+          <span class="highlight">25.05.2026-yil</span> soat <span class="highlight">07:30</span> da <br>
+          bo‘lib o‘tadigan muhtasham <br>
+          <span class="highlight">Bitiruv kechasiga</span> <br>
+          lutfan taklif etamiz.
+        </p>
+        
+        <div class="address-section">
+          <div class="address-title">Manzil</div>
+          <div class="address-text">Andijon shahri, Amir Temur koʻchasi, 26-uy</div>
+          <div class="landmark-text">Mo'ljal: Uzturk oilaviy restorani ro'parasida</div>
+        </div>
+        
+        <div class="footer-note">Xush kelibsiz!</div>
+
+        <div class="author-note">
+          Xosiyatxon Abdumannobova tomonidan tayyorlandi
+        </div>
+      </div>
+    </div>
+    
+    <div class="scroll-roller roller-bottom"></div>
+  </div>
+
+  <audio id="music1" src="Awards Ceremony Red Carpet Background Music.mp3" loop></audio>
+  <audio id="music2" src="Graduation Day Playlist.mp3" loop></audio>
+
+  <script>
+    // Sayt ochilishi bilan birinchi fon musiqasini qo'yish
+    window.addEventListener('DOMContentLoaded', () => {
+      const music1 = document.getElementById("music1");
+      music1.play().catch(err => console.log("Avtomatik ijro cheklandi."));
+    });
+
+    function openInvitation() {
+      const music1 = document.getElementById("music1");
+      const music2 = document.getElementById("music2");
+
+      // 1-musiqa o'chadi va 2-musiqa boshlanadi
+      music1.pause();
+      music2.play().catch(err => console.log("Musiqa ijro etilmadi:", err));
+
+      const intro = document.getElementById("introScreen");
+      intro.classList.add("hidden");
+
+      setTimeout(() => {
+        intro.style.display = "none";
+        const scroll = document.getElementById("scrollContainer");
+        scroll.style.display = "block";
+        
+        setTimeout(() => {
+          scroll.style.opacity = "1";
+          scroll.classList.add("expanded");
+        }, 50);
+        
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>
